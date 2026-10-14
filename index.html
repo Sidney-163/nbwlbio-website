@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0070)file:///D:/Desktop/%E5%AE%98%E7%BD%91%E4%BA%8C/%E7%B4%A0%E6%9D%90.html -->
 <html lang="zh-CN"><head>
 <!-- form-v4-ajax-toast: AJAX + FormData, target=_blank fallback, 25s timeout, access_key 081aa2b9-37c1-436d-9896-a57dea2528b1 (deployed 2026-07-15 15:45) --><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -362,6 +361,99 @@ body{
   background:var(--accent);color:#fff;font-size:9px;font-weight:700;
   padding:2px 8px;border-radius:4px;white-space:nowrap;
 }
+
+/* ===== 首页滚动要闻条 ===== */
+.hero-ticker{
+  position:absolute;top:86px;left:0;right:0;z-index:6;
+  padding:0 24px;
+}
+.ticker-inner{
+  max-width:var(--max-width);margin:0 auto;
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.13);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:40px;
+  padding:8px 12px 8px 20px;
+  box-shadow:0 4px 24px rgba(0,30,80,.25);
+}
+.ticker-label{
+  display:flex;align-items:center;gap:7px;
+  color:var(--accent-light);font-size:13px;font-weight:800;
+  letter-spacing:1px;white-space:nowrap;flex-shrink:0;
+}
+.ticker-label .ticker-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  background:var(--accent);
+  animation:tickerPulse 1.8s ease-out infinite;
+}
+@keyframes tickerPulse{
+  0%{box-shadow:0 0 0 0 rgba(0,194,160,.7)}
+  100%{box-shadow:0 0 0 9px rgba(0,194,160,0)}
+}
+.ticker-viewport{
+  position:relative;flex:1;display:grid;min-width:0;
+  height:24px;overflow:hidden;
+}
+.ticker-item{
+  grid-area:1/1;display:flex;align-items:center;gap:8px;
+  min-width:0;white-space:nowrap;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .45s ease,transform .45s ease;
+  pointer-events:none;color:#fff;font-size:14px;
+}
+.ticker-item.active{opacity:1;transform:translateY(0);pointer-events:auto}
+.ticker-item .ticker-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ticker-item .ticker-text strong{color:var(--accent-light)}
+.ticker-item .ticker-cta{
+  flex-shrink:0;background:var(--accent);color:#fff!important;
+  font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;
+  letter-spacing:.5px;transition:background .2s,transform .2s;
+}
+.ticker-item .ticker-cta:hover{background:#00b090;transform:translateY(-1px)}
+.ticker-promo-tag{
+  flex-shrink:0;background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;
+  padding:2px 10px;border-radius:4px;
+}
+.ticker-item.ticker-promo .ticker-text strong{color:#ffd58a}
+.ticker-dots{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.ticker-dots i{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.35);transition:all .3s;display:block;
+}
+.ticker-dots i.on{background:var(--accent-light);width:16px;border-radius:4px}
+
+/* ===== 公司要闻：置顶推广卡片 ===== */
+.news-promo{
+  border:2px solid #f59e0b;position:relative;
+  animation:promoGlow 2.6s ease-in-out infinite;
+}
+@keyframes promoGlow{
+  0%,100%{box-shadow:0 4px 20px rgba(245,158,11,.16)}
+  50%{box-shadow:0 4px 34px rgba(245,158,11,.38)}
+}
+.news-promo .kitcard-img-wrap{position:relative}
+.promo-ribbon{
+  position:absolute;top:14px;right:14px;z-index:2;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;
+  padding:6px 14px;border-radius:20px;
+  box-shadow:0 3px 12px rgba(217,119,6,.45);
+  display:flex;align-items:center;gap:6px;
+}
+.promo-ribbon::before{
+  content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;
+  background:#fff;animation:tickerPulse 1.6s infinite;
+}
+.kitcard-header.promo{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.news-promo .kitcard-body .row strong{color:#b45309}
+.news-promo .kitcard-body .row a{color:#059669;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(5,150,105,.4);padding-bottom:1px;transition:.2s}
+.news-promo .kitcard-body .row a:hover{color:#047857;border-bottom-color:#047857}
+.news-promo .promo-note{
+  margin-top:10px;background:#fffbeb;border:1px dashed #f59e0b;
+  border-radius:8px;padding:10px 14px;font-size:12.5px;color:#92600a;line-height:1.7;
+}
 .app-highlight{
   background:linear-gradient(135deg,#f0fffe,var(--bg-light));
   border:2px solid var(--accent);border-radius:var(--radius);
@@ -473,12 +565,19 @@ body{
   .about-cards{grid-template-columns:1fr}
   .contact-info-grid{grid-template-columns:1fr}
   .phero-visual{display:none}
+  .hero-ticker{top:80px;padding:0 16px}
+  .ticker-inner{padding:7px 10px 7px 14px;gap:10px}
+  .ticker-label .ticker-label-text{display:none}
+  .ticker-item{font-size:13px}
 }
 @media(max-width:600px){
   .footer-grid{grid-template-columns:1fr}
   .kitgrid{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:1fr}
+  .ticker-dots{display:none}
+  .hero{padding-top:140px}
+  .ticker-item .ticker-cta{padding:2px 9px;font-size:11px}
 }
 </style>
 <style type="text/css">.qa-sdk-wrapper {
@@ -645,6 +744,19 @@ body{
 
 <!-- ===== Hero ===== -->
 <section class="hero" id="home">
+  <!-- 滚动要闻条：推广要闻置首位、停留更久 -->
+  <div class="hero-ticker" aria-label="最新动态">
+    <div class="ticker-inner">
+      <span class="ticker-label"><span class="ticker-dot"></span><span class="ticker-label-text">📢 最新动态</span></span>
+      <div class="ticker-viewport" id="tickerViewport">
+        <div class="ticker-item ticker-promo active" data-dwell="8000">
+          <span class="ticker-promo-tag">🎁 免费试用</span>
+          <span class="ticker-text"><strong>支原体（MYCO）快速检测试剂盒（荧光探针法）</strong>免费申领中 — 每家公司限领 1 盒，享完整技术支持</span>
+          <a class="ticker-cta" href="#news">立即申领 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-badge">LAMP · qPCR · ePOCT</div>
@@ -796,7 +908,7 @@ body{
       <div class="phero">
         <div>
           <div class="phero-tag" style="background:rgba(0,194,160,.2);border-color:rgba(0,194,160,.5);color:#059669">🧬 LAMP 等温扩增 · 荧光探针法 · 旗舰产品</div>
-          <h3>支原体 LAMP 荧光探针法检测试剂盒</h3>
+          <h3 id="myco-lamp-fp2">支原体 LAMP 荧光探针法检测试剂盒</h3>
           <p class="phero-sub" style="color:#059669;font-weight:600">WLS-M-FP2 — 细胞治疗产品最终放行检测首选方案</p>
           <p class="phero-desc">
             采用<strong>LAMP等温扩增+荧光探针法</strong>，检测下限（LOD）达到<strong class="lod-big">10 CFU/mL</strong>，<strong>达到中国药典（培养法）灵敏度要求</strong>，可直接替代28天培养法用于<strong>细胞治疗工业客户的产品最终放行检测</strong>。提供CT值与标准扩增曲线，支持报告导出与GMP合规审计，显著缩短放行周期。
@@ -818,7 +930,7 @@ body{
         <div class="app-highlight-icon">🧫</div>
         <div>
           <h4><span class="app-tag">细胞治疗放行</span><span class="app-tag">替代培养法</span><span class="app-tag">药典等效</span>细胞治疗产品最终放行检测的理想替代方案</h4>
-          <p>传统培养法需28天等待，期间细胞治疗产品无法放行，严重影响生产效率与患者用药时效。<strong>WLS-M-FP2荧光探针法</strong>仅需<strong>25分钟</strong>即可获得定量检测结果，灵敏度<strong>10 CFU/mL 达药典培养法标准</strong>，提供完整的CT值与扩增曲线报告，满足GMP合规与审计要求，已成为多家细胞治疗企业的放行检测首选方案。</p>
+          <p>传统培养法需28天等待，期间细胞治疗产品无法放行，严重影响生产效率与患者用药时效。<strong>WLS-M-FP2荧光探针法</strong>仅需<strong>25分钟</strong>即可获得定量检测结果，配合核酸提取最低检出限（LOD）可以达药典培养法标准<strong>10 CFU/mL</strong> ，提供完整的CT值与扩增曲线报告，满足GMP合规与审计要求，已成为多家细胞治疗企业的放行检测首选方案。</p>
         </div>
       </div>
 
@@ -1018,6 +1130,24 @@ body{
     <!-- Panel: 全部新闻 -->
     <div class="news-panel active" id="news-all">
       <div class="kitgrid">
+        <!-- 置顶推广要闻：免费试用 -->
+        <div class="kitcard news-promo">
+          <div class="kitcard-img-wrap">
+            <img class="kitcard-img" src="./images/myco-lamp-probe.jpg" alt="支原体（MYCO）快速检测试剂盒（荧光探针法）免费试用">
+            <div class="promo-ribbon">限时免费试用</div>
+          </div>
+          <div class="kitcard-header promo">
+            <h4>🎁 支原体（MYCO）快速检测试剂盒（荧光探针法）免费试用申领中</h4>
+            <div class="model">优惠活动 · 每家公司限领 1 盒</div>
+          </div>
+          <div class="kitcard-body">
+            <div class="row"><strong>活动内容</strong> <span>支原体（MYCO）快速检测试剂盒（荧光探针法 WLS-M-FP2）现面向全国客户开放免费试用申请。<a href="#myco-lamp-fp2">产品详细介绍 →</a></span></div>
+            <div class="row"><strong>申领规则</strong> <span>每家公司可免费申领 <b>1 盒</b>，名额有限，审核通过后即刻发货。</span></div>
+            <div class="row"><strong>技术支持</strong> 提供完整技术支持：免费操作培训 · 方法验证指导 · 远程演示与上门服务全程跟进。</div>
+            <div class="row"><strong>联系我们</strong> 📞 0574-86570597 ｜ ✉️ marketing@nbwlsw.com，随时联系我们咨询申领。</div>
+            <div class="promo-note">📌 试用期间享受与正式客户同等的技术支持服务。</div>
+          </div>
+        </div>
         <div class="kitcard">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/epoct.png" alt="宁波微流发布ePOCT E1手持式核酸检测仪">
@@ -1471,10 +1601,44 @@ newsTabs.forEach(tab=>{
 document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
   anchor.addEventListener('click',function(e){
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    const sel = this.getAttribute('href');
+    const target = document.querySelector(sel);
+    if(target){
+      const panel = target.closest ? target.closest('.product-panel') : null;
+      if(panel && !panel.classList.contains('active')){
+        const btn = document.querySelector('.product-tab[data-tab="'+panel.id+'"]');
+        if(btn) btn.click();
+      }
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   });
 });
+
+// ===== 首页滚动要闻轮播（data-dwell 控制每条停留时长，推广要闻置首且停留更久）=====
+(function(){
+  var items=Array.prototype.slice.call(document.querySelectorAll('#tickerViewport .ticker-item'));
+  var dots=Array.prototype.slice.call(document.querySelectorAll('#tickerDots i'));
+  if(!items.length)return;
+  var cur=0,timer=null;
+  function show(i){
+    cur=i;
+    items.forEach(function(it,idx){it.classList.toggle('active',idx===i)});
+    dots.forEach(function(d,idx){d.classList.toggle('on',idx===i)});
+    var dwell=parseInt(items[i].getAttribute('data-dwell')||'5000',10);
+    clearTimeout(timer);
+    timer=setTimeout(function(){show((i+1)%items.length)},dwell);
+  }
+  show(0);
+  // 鼠标悬停暂停轮播，移开恢复
+  var bar=document.querySelector('.hero-ticker');
+  if(bar){
+    bar.addEventListener('mouseenter',function(){clearTimeout(timer)});
+    bar.addEventListener('mouseleave',function(){
+      clearTimeout(timer);
+      timer=setTimeout(function(){show((cur+1)%items.length)},1500);
+    });
+  }
+})();
 </script>
 
 
