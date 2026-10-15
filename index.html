@@ -1118,13 +1118,13 @@ body{
   <div class="section-inner">
     <div class="section-label">News</div>
     <h2 class="section-title">公司要闻</h2>
-    <p class="section-desc">了解宁波微流的最新动态、产品发布与行业资讯。</p>
+    <p class="section-desc">了解宁波微流的最新动态、产品信息与行业资讯。</p>
 
     <!-- News Tabs -->
     <div class="news-tabs">
       <button class="news-tab active" data-news="news-all">📰 全部新闻</button>
-      <button class="news-tab" data-news="news-launch">🚀 新品发布</button>
-      <button class="news-tab" data-news="news-upgrade">⬆️ 产品升级</button>
+      <button class="news-tab" data-news="news-product">📦 产品信息</button>
+      <button class="news-tab" data-news="news-company">🏢 公司要闻</button>
     </div>
 
     <!-- Panel: 全部新闻 -->
@@ -1148,13 +1148,50 @@ body{
             <div class="promo-note">📌 试用期间享受与正式客户同等的技术支持服务。</div>
           </div>
         </div>
+        <!-- 公司要闻：ePOCT平台通过中国疾控中心权威验证 -->
+        <div class="kitcard">
+          <div class="kitcard-img-wrap">
+            <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
+          </div>
+          <div class="kitcard-header blue">
+            <h4>宁波微流ePOCT平台通过中国疾控中心权威验证</h4>
+            <div class="model">公司要闻 · 23 · 2026.09</div>
+          </div>
+          <div class="kitcard-body">
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-mid);line-height:1.75">2026年9月23日，宁波微流在中国疾病预防控制中心传染病预防控制所顺利完成了ePOCT沙门氏菌和肺炎支原体2款产品的检测技术研究，以扎实的临床数据验证了平台实力。</p>
+            <div class="row"><strong>权威合作</strong> 携手中国疾病预防控制中心传染病预防控制所，联合开展ePOCT沙门氏菌、肺炎支原体2款产品的检测技术研究。</div>
+            <div class="row"><strong>样本规模</strong> <span>累计完成 <b>500+例</b> 临床样本检测，数据扎实、结果可信。</span></div>
+            <div class="row"><strong>验证结论</strong> <span>临床性能指标<b>匹配或优于qPCR</b>，充分验证ePOCT技术平台的可行性及产品的优越性。</span></div>
+          </div>
+        </div>
+        <div class="kitcard">
+          <div class="kitcard-img-wrap">
+            <img class="kitcard-img" src="./images/myco-lamp-color.jpg" alt="支原体LAMP显色法新版（WLS-M-C1）正式上市">
+          </div>
+          <div class="kitcard-header teal">
+            <h4>支原体LAMP显色法新2.0版（WLS-M-C1）正式上市</h4>
+            <div class="model">产品信息 · 20 · 2026.6</div>
+          </div>
+          <div class="kitcard-body">
+            <div class="row"><strong>简介</strong> 新一代支原体LAMP显色法快速检测试剂盒2.0版，去除了非特异性扩增，最大程度的保证了90分钟内扩增产物的特异性。</div>
+            <div class="row"><strong>覆盖范围</strong> 48种支原体</div>
+            <div class="row"><strong>检测时间</strong> 63°C 60分钟</div>
+            <div class="row"><strong>阴性保存</strong> 室温90分钟颜色稳定</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: 产品信息（原"新品发布" + "产品升级" 合并） -->
+    <div class="news-panel" id="news-product">
+      <div class="kitgrid">
         <div class="kitcard">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/epoct.png" alt="宁波微流发布ePOCT E1手持式核酸检测仪">
           </div>
           <div class="kitcard-header blue">
             <h4>宁波微流发布ePOCT E1手持式核酸检测仪</h4>
-            <div class="model">新品发布 · 18 · 2026.03</div>
+            <div class="model">产品信息 · 18 · 2026.03</div>
           </div>
           <div class="kitcard-body">
             <div class="row"><strong>简介</strong> 基于生物集成芯片技术的手持式核酸检测仪，最快10分钟完成从样本到结果输出。</div>
@@ -1169,7 +1206,7 @@ body{
           </div>
           <div class="kitcard-header teal">
             <h4>支原体LAMP显色法新2.0版（WLS-M-C1）正式上市</h4>
-            <div class="model">产品升级 · 20 · 2026.6</div>
+            <div class="model">产品信息 · 20 · 2026.6</div>
           </div>
           <div class="kitcard-body">
             <div class="row"><strong>简介</strong> 新一代支原体LAMP显色法快速检测试剂盒2.0版，去除了非特异性扩增，最大程度的保证了90分钟内扩增产物的特异性。</div>
@@ -1181,42 +1218,22 @@ body{
       </div>
     </div>
 
-    <!-- Panel: 新品发布 -->
-    <div class="news-panel" id="news-launch">
+    <!-- Panel: 公司要闻 -->
+    <div class="news-panel" id="news-company">
       <div class="kitgrid">
         <div class="kitcard">
           <div class="kitcard-img-wrap">
-            <img class="kitcard-img" src="./images/epoct.png" alt="宁波微流发布ePOCT E1手持式核酸检测仪">
+            <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
           </div>
           <div class="kitcard-header blue">
-            <h4>宁波微流发布ePOCT E1手持式核酸检测仪</h4>
-            <div class="model">新品发布 · 18 · 2026.03</div>
+            <h4>宁波微流ePOCT平台通过中国疾控中心权威验证</h4>
+            <div class="model">公司要闻 · 23 · 2026.09</div>
           </div>
           <div class="kitcard-body">
-            <div class="row"><strong>简介</strong> 基于生物集成芯片技术的手持式核酸检测仪，最快10分钟完成从样本到结果输出。</div>
-            <div class="row"><strong>检测时间</strong> 10分钟</div>
-            <div class="row"><strong>灵敏度</strong> 10 copies/Test</div>
-            <div class="row"><strong>储存条件</strong> 常温24个月，无需冷链</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Panel: 产品升级 -->
-    <div class="news-panel" id="news-upgrade">
-        <div class="kitcard">
-          <div class="kitcard-img-wrap">
-            <img class="kitcard-img" src="./images/myco-lamp-color.jpg" alt="支原体LAMP显色法新版（WLS-M-C1）正式上市">
-          </div>
-          <div class="kitcard-header teal">
-            <h4>支原体LAMP显色法新2.0版（WLS-M-C1）正式上市</h4>
-            <div class="model">产品升级 · 20 · 2026.6</div>
-          </div>
-          <div class="kitcard-body">
-            <div class="row"><strong>简介</strong> 新一代支原体LAMP显色法快速检测试剂盒2.0版，去除了非特异性扩增，最大程度的保证了90分钟内扩增产物的特异性。</div>
-            <div class="row"><strong>覆盖范围</strong> 48种支原体</div>
-            <div class="row"><strong>检测时间</strong> 63°C 60分钟</div>
-            <div class="row"><strong>阴性保存</strong> 室温90分钟颜色稳定</div>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-mid);line-height:1.75">2026年9月23日，宁波微流在中国疾病预防控制中心传染病预防控制所顺利完成了ePOCT沙门氏菌和肺炎支原体2款产品的检测技术研究，以扎实的临床数据验证了平台实力。</p>
+            <div class="row"><strong>权威合作</strong> 携手中国疾病预防控制中心传染病预防控制所，联合开展ePOCT沙门氏菌、肺炎支原体2款产品的检测技术研究。</div>
+            <div class="row"><strong>样本规模</strong> <span>累计完成 <b>500+例</b> 临床样本检测，数据扎实、结果可信。</span></div>
+            <div class="row"><strong>验证结论</strong> <span>临床性能指标<b>匹配或优于qPCR</b>，充分验证ePOCT技术平台的可行性及产品的优越性。</span></div>
           </div>
         </div>
       </div>
