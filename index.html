@@ -217,6 +217,8 @@ body{
 }
 .news-panel{display:none}
 .news-panel.active{display:block}
+/* 临时隐藏工具类：给元素加 hold-hidden 即隐藏；后期需显现时移除该 class 即可恢复 */
+.hold-hidden{display:none !important}
 
 /* Product hero card */
 .phero{
@@ -1124,7 +1126,8 @@ body{
     <div class="news-tabs">
       <button class="news-tab active" data-news="news-all">📰 全部新闻</button>
       <button class="news-tab" data-news="news-product">📦 产品信息</button>
-      <button class="news-tab" data-news="news-company">🏢 公司要闻</button>
+      <!-- 临时隐藏：公司要闻标签及其临床验证要闻卡（hold-hidden）。后期需显现时，移除下方按钮及两处卡片的 hold-hidden class 即可恢复 -->
+      <button class="news-tab hold-hidden" data-news="news-company">🏢 公司要闻</button>
     </div>
 
     <!-- Panel: 全部新闻 -->
@@ -1148,8 +1151,8 @@ body{
             <div class="promo-note">📌 试用期间享受与正式客户同等的技术支持服务。</div>
           </div>
         </div>
-        <!-- 公司要闻：ePOCT平台通过中国疾控中心权威验证 -->
-        <div class="kitcard">
+        <!-- 公司要闻：ePOCT平台通过中国疾控中心权威验证（临时隐藏 hold-hidden；恢复时移除该 class） -->
+        <div class="kitcard hold-hidden">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
           </div>
@@ -1218,10 +1221,10 @@ body{
       </div>
     </div>
 
-    <!-- Panel: 公司要闻 -->
+    <!-- Panel: 公司要闻（临时隐藏：卡片 hold-hidden、标签按钮亦 hold-hidden；恢复时移除对应 hold-hidden class） -->
     <div class="news-panel" id="news-company">
       <div class="kitgrid">
-        <div class="kitcard">
+        <div class="kitcard hold-hidden">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
           </div>
