@@ -1126,8 +1126,7 @@ body{
     <div class="news-tabs">
       <button class="news-tab active" data-news="news-all">📰 全部新闻</button>
       <button class="news-tab" data-news="news-product">📦 产品信息</button>
-      <!-- 临时隐藏：公司要闻标签及其临床验证要闻卡（hold-hidden）。后期需显现时，移除下方按钮及两处卡片的 hold-hidden class 即可恢复 -->
-      <button class="news-tab hold-hidden" data-news="news-company">🏢 公司要闻</button>
+      <button class="news-tab" data-news="news-company">🏢 公司要闻</button>
     </div>
 
     <!-- Panel: 全部新闻 -->
@@ -1151,8 +1150,24 @@ body{
             <div class="promo-note">📌 试用期间享受与正式客户同等的技术支持服务。</div>
           </div>
         </div>
-        <!-- 公司要闻：ePOCT平台通过中国疾控中心权威验证（临时隐藏 hold-hidden；恢复时移除该 class） -->
-        <div class="kitcard hold-hidden">
+        <!-- 公司要闻：ePOCT E1 入选国家级突发急性传染病防控能力建设项目 -->
+        <div class="kitcard">
+          <div class="kitcard-img-wrap">
+            <img class="kitcard-img" src="./images/bid-award-notice.png" alt="国家突发急性传染病防控队伍能力提升项目中标结果公告">
+          </div>
+          <div class="kitcard-header blue">
+            <h4>宁波微流ePOCT E1入选国家级突发急性传染病防控能力建设项目</h4>
+            <div class="model">公司要闻 · 12 · 2026.10</div>
+          </div>
+          <div class="kitcard-body">
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-mid);line-height:1.75">2026年10月12日，中国政府采购网分网发布国家突发急性传染病防控队伍能力提升项目中标结果公告。宁波微流ePOCT E1电化学检测系统成功入选，以现场快速分子检测技术助力国家级公共卫生应急体系建设。</p>
+            <div class="row"><strong>权威项目</strong> 国家突发急性传染病防控队伍能力提升专业处置平台现场病原实验室检测模块采购项目（2026-62）。</div>
+            <div class="row"><strong>入选装备</strong> <span>2标段 ePOCT 电化学检测系统，品牌<b>宁波微流</b>，规格型号 ePOCT E1。</span></div>
+            <div class="row"><strong>应用价值</strong> 为防控队伍提供现场病原快速检测装备，适用于突发急性传染病的现场筛查与应急处置。</div>
+          </div>
+        </div>
+        <!-- 公司要闻：ePOCT平台通过中国疾控中心权威验证 -->
+        <div class="kitcard">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
           </div>
@@ -1221,10 +1236,25 @@ body{
       </div>
     </div>
 
-    <!-- Panel: 公司要闻（临时隐藏：卡片 hold-hidden、标签按钮亦 hold-hidden；恢复时移除对应 hold-hidden class） -->
+    <!-- Panel: 公司要闻 -->
     <div class="news-panel" id="news-company">
       <div class="kitgrid">
-        <div class="kitcard hold-hidden">
+        <div class="kitcard">
+          <div class="kitcard-img-wrap">
+            <img class="kitcard-img" src="./images/bid-award-notice.png" alt="国家突发急性传染病防控队伍能力提升项目中标结果公告">
+          </div>
+          <div class="kitcard-header blue">
+            <h4>宁波微流ePOCT E1入选国家级突发急性传染病防控能力建设项目</h4>
+            <div class="model">公司要闻 · 12 · 2026.10</div>
+          </div>
+          <div class="kitcard-body">
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-mid);line-height:1.75">2026年10月12日，中国政府采购网分网发布国家突发急性传染病防控队伍能力提升项目中标结果公告。宁波微流ePOCT E1电化学检测系统成功入选，以现场快速分子检测技术助力国家级公共卫生应急体系建设。</p>
+            <div class="row"><strong>权威项目</strong> 国家突发急性传染病防控队伍能力提升专业处置平台现场病原实验室检测模块采购项目（2026-62）。</div>
+            <div class="row"><strong>入选装备</strong> <span>2标段 ePOCT 电化学检测系统，品牌<b>宁波微流</b>，规格型号 ePOCT E1。</span></div>
+            <div class="row"><strong>应用价值</strong> 为防控队伍提供现场病原快速检测装备，适用于突发急性传染病的现场筛查与应急处置。</div>
+          </div>
+        </div>
+        <div class="kitcard">
           <div class="kitcard-img-wrap">
             <img class="kitcard-img" src="./images/china-cdc-building.jpg" alt="中国疾病预防控制中心">
           </div>
